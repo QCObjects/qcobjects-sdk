@@ -192,7 +192,10 @@ declare module "ts/org.qcobjects.components" {
         constructor(o: FieldComponentParams);
         modal(): void;
         close(): void;
-        rebuild(): any;
+        rebuild(): Promise<{
+            request?: XMLHttpRequest;
+            component: Component;
+        }>;
     }
     export class SwaggerUIComponent extends Component {
         cached: boolean;

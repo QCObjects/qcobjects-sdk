@@ -31,7 +31,7 @@ var i18n_messages = class extends InheritClass {
   }
   _load_i18n_packages_() {
     return CONFIG.get("i18n_languages", []).map((i18n_packagename) => {
-      Import(`org.quickcorp.i18n_messages.${i18n_packagename}`);
+      void Import(`org.quickcorp.i18n_messages.${i18n_packagename}`);
     });
   }
 };
