@@ -192,7 +192,10 @@ declare module "ts/org.qcobjects.components" {
         constructor(o: FieldComponentParams);
         modal(): void;
         close(): void;
-        rebuild(): any;
+        rebuild(): Promise<{
+            request?: XMLHttpRequest;
+            component: Component;
+        }>;
     }
     export class SwaggerUIComponent extends Component {
         cached: boolean;
@@ -465,14 +468,11 @@ declare module "ts/org.qcobjects.tools.canvas" {
     }
 }
 declare module "ts/org.qcobjects.tools.layouts" {
-    import { InheritClass } from "qcobjects";
-    export class BasicLayout extends InheritClass {
-        dependencies: any[];
-        constructor({ component, dependencies }: {
-            component?: null | undefined;
-            dependencies?: never[] | undefined;
-        });
-        load(): void;
+    import { Component } from "qcobjects";
+    export class BasicLayout extends Component {
+        name: string;
+        tplsource: string;
+        template: string;
         coloredBorder(): void;
     }
 }

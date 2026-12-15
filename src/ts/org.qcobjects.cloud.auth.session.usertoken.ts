@@ -79,7 +79,7 @@ export class SessionUserToken extends InheritClass {
   }
 
   static getLoginCredentialsToken(username: string, password: string): string {
-    return _Crypt.encrypt(`${username}${password}`, SessionUserToken.getGlobalUserToken(username)) as string;
+    return _Crypt.encrypt(`${username}${password}`, SessionUserToken.getGlobalUserToken(username));
   }
 
   static closeGlobalSession(...args: any[]) {

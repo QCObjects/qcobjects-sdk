@@ -45,7 +45,7 @@ export class i18n_messages extends InheritClass {
     // eslint-disable-next-line array-callback-return
     return CONFIG.get("i18n_languages", []).map((i18n_packagename: any) => {
 
-      Import(`org.quickcorp.i18n_messages.${i18n_packagename}`);
+      void Import(`org.quickcorp.i18n_messages.${i18n_packagename}`);
     });
   }
 
