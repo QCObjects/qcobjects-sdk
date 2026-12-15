@@ -468,14 +468,11 @@ declare module "ts/org.qcobjects.tools.canvas" {
     }
 }
 declare module "ts/org.qcobjects.tools.layouts" {
-    import { InheritClass } from "qcobjects";
-    export class BasicLayout extends InheritClass {
-        dependencies: any[];
-        constructor({ component, dependencies }: {
-            component?: null | undefined;
-            dependencies?: never[] | undefined;
-        });
-        load(): void;
+    import { Component } from "qcobjects";
+    export class BasicLayout extends Component {
+        name: string;
+        tplsource: string;
+        template: string;
         coloredBorder(): void;
     }
 }

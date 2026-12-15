@@ -2,7 +2,7 @@ var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
 // src/index.ts
-import { CONFIG as CONFIG9, GlobalSettings, _top } from "qcobjects";
+import { CONFIG as CONFIG8, GlobalSettings, _top } from "qcobjects";
 
 // src/ts/org.qcobjects.i18n_messages.ts
 import { Package, InheritClass, CONFIG, Import, get, set } from "qcobjects";
@@ -2531,20 +2531,54 @@ Package21("org.qcobjects.tools.canvas", [
 ]);
 
 // src/ts/org.qcobjects.tools.layouts.ts
-import { CONFIG as CONFIG7, InheritClass as InheritClass3, New as New8, Package as Package22, SourceCSS as SourceCSS2, Tag as Tag3 } from "qcobjects";
-var BasicLayout = class extends InheritClass3 {
-  constructor({ component = null, dependencies = [] }) {
-    super({ component, dependencies });
-    this.dependencies = [];
+import { Component as Component10, Package as Package22, Tag as Tag3 } from "qcobjects";
+var BasicLayout = class extends Component10 {
+  constructor() {
+    super(...arguments);
+    this.name = "basic-layout";
+    this.tplsource = "inline";
+    this.template = `
+  <style>
+  * {
+      box-sizing: border-box;
+    }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  header {
+    padding: 30px;
+    text-align: center;
+    font-size: 20px;
+  }
+  nav {
+    float: left;
+    width: 30%;
+    height: 1080px;
+    padding: 20px;
+  }
+  nav ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  article {
+    float: left;
+    padding: 20px;
+    width: 70%;
+  }
+  section:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+  footer {
+    padding: 10px;
+    text-align: center;
+  }
+  </style>
+  `;
   }
   static {
     __name(this, "BasicLayout");
-  }
-  load() {
-    this.dependencies.push(New8(SourceCSS2, {
-      external: !CONFIG7.get("useLocalSDK", false),
-      url: CONFIG7.get("useLocalSDK", false) ? "css/basic-layout.css" : CONFIG7.get("remoteSDKPath", false) + "css/basic-layout.css"
-    }));
   }
   coloredBorder() {
     setTimeout(function() {
@@ -2616,8 +2650,8 @@ Package22("org.qcobjects.tools.layouts", [
 ]);
 
 // src/ts/org.qcobjects.cloud.auth.session.usertoken.ts
-import { CONFIG as CONFIG8, ComplexStorageCache, InheritClass as InheritClass4, New as New9, Package as Package23, _Crypt, get as get2, set as set2 } from "qcobjects";
-var SessionUserToken = class _SessionUserToken extends InheritClass4 {
+import { CONFIG as CONFIG7, ComplexStorageCache, InheritClass as InheritClass3, New as New8, Package as Package23, _Crypt, get as get2, set as set2 } from "qcobjects";
+var SessionUserToken = class _SessionUserToken extends InheritClass3 {
   static {
     __name(this, "SessionUserToken");
   }
@@ -2634,7 +2668,7 @@ var SessionUserToken = class _SessionUserToken extends InheritClass4 {
         if (typeof navigator !== "undefined" && typeof origin !== "undefined") {
           __token__ = _Crypt.encrypt(`${navigator.userAgent}|${o.username}|${(+/* @__PURE__ */ new Date()).toString()}`, origin);
         } else {
-          __token__ = _Crypt.encrypt(`${o.username}|${(+/* @__PURE__ */ new Date()).toString()}`, CONFIG8.get("domain", "localhost"));
+          __token__ = _Crypt.encrypt(`${o.username}|${(+/* @__PURE__ */ new Date()).toString()}`, CONFIG7.get("domain", "localhost"));
         }
         _SessionUserToken.user = {
           priority: __instance__.__instanceID.toString(),
@@ -2654,7 +2688,7 @@ var SessionUserToken = class _SessionUserToken extends InheritClass4 {
     const username = [args].join("|");
     const __index__ = "userToken_" + _SessionUserToken.generateIndex(username);
     if (typeof get2(__index__) === "undefined" || get2(__index__) === null) {
-      set2(__index__, New9(_SessionUserToken, {
+      set2(__index__, New8(_SessionUserToken, {
         username
       }));
     }
@@ -2689,8 +2723,8 @@ Package23("org.qcobjects.cloud.auth.session.usertoken", [
 ]);
 
 // src/ts/org.qcobjects.cloud.auth.session.data.ts
-import { Package as Package24, InheritClass as InheritClass5, _DataStringify as _DataStringify3 } from "qcobjects";
-var SessionData = class extends InheritClass5 {
+import { Package as Package24, InheritClass as InheritClass4, _DataStringify as _DataStringify3 } from "qcobjects";
+var SessionData = class extends InheritClass4 {
   constructor() {
     super(...arguments);
     this.__session_container__ = null;
@@ -2812,7 +2846,7 @@ Package24("org.qcobjects.cloud.auth.session.data", [
     }
     const __start__ = GlobalSettings.__start__.bind(_top2);
     _top2._sdk_ = Promise.resolve().then(() => {
-      CONFIG9.set("useSDK", true);
+      CONFIG8.set("useSDK", true);
       __start__();
     });
   }
