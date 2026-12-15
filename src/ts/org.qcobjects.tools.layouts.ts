@@ -16,21 +16,50 @@
 */
 "use strict";
 
-import { CONFIG, InheritClass, New, Package, SourceCSS, Tag } from "qcobjects";
+import { Component, Package, Tag } from "qcobjects";
 import { Fade, MoveXInFromLeft, MoveXInFromRight, MoveYInFromBottom } from "./org.qcobjects.effects";
-export class BasicLayout extends InheritClass {
-  dependencies: any[] = [];
-
-  constructor({ component = null, dependencies = [] }) {
-    super({ component, dependencies });
+export class BasicLayout extends Component {
+  name = "basic-layout";
+  tplsource = "inline";
+  template = `
+  <style>
+  * {
+      box-sizing: border-box;
+    }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
   }
-
-  load() {
-    this.dependencies.push(New(SourceCSS, {
-      external: !(CONFIG.get("useLocalSDK", false)),
-      url: (CONFIG.get("useLocalSDK", false)) ? ("css/basic-layout.css") : (CONFIG.get("remoteSDKPath", false) + "css/basic-layout.css")
-    }));
+  header {
+    padding: 30px;
+    text-align: center;
+    font-size: 20px;
   }
+  nav {
+    float: left;
+    width: 30%;
+    height: 1080px;
+    padding: 20px;
+  }
+  nav ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  article {
+    float: left;
+    padding: 20px;
+    width: 70%;
+  }
+  section:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+  footer {
+    padding: 10px;
+    text-align: center;
+  }
+  </style>
+  `;
 
   coloredBorder() {
     /*

@@ -2615,19 +2615,53 @@ var global = (() => {
 
   // src/ts/org.qcobjects.tools.layouts.ts
   var import_qcobjects22 = __require("qcobjects");
-  var BasicLayout = class extends import_qcobjects22.InheritClass {
-    constructor({ component = null, dependencies = [] }) {
-      super({ component, dependencies });
-      this.dependencies = [];
+  var BasicLayout = class extends import_qcobjects22.Component {
+    constructor() {
+      super(...arguments);
+      this.name = "basic-layout";
+      this.tplsource = "inline";
+      this.template = `
+  <style>
+  * {
+      box-sizing: border-box;
+    }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  header {
+    padding: 30px;
+    text-align: center;
+    font-size: 20px;
+  }
+  nav {
+    float: left;
+    width: 30%;
+    height: 1080px;
+    padding: 20px;
+  }
+  nav ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  article {
+    float: left;
+    padding: 20px;
+    width: 70%;
+  }
+  section:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+  footer {
+    padding: 10px;
+    text-align: center;
+  }
+  </style>
+  `;
     }
     static {
       __name(this, "BasicLayout");
-    }
-    load() {
-      this.dependencies.push((0, import_qcobjects22.New)(import_qcobjects22.SourceCSS, {
-        external: !import_qcobjects22.CONFIG.get("useLocalSDK", false),
-        url: import_qcobjects22.CONFIG.get("useLocalSDK", false) ? "css/basic-layout.css" : import_qcobjects22.CONFIG.get("remoteSDKPath", false) + "css/basic-layout.css"
-      }));
     }
     coloredBorder() {
       setTimeout(function() {
