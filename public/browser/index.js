@@ -114,7 +114,7 @@ var global = (() => {
     }
     _load_i18n_packages_() {
       return import_qcobjects.CONFIG.get("i18n_languages", []).map((i18n_packagename) => {
-        (0, import_qcobjects.Import)(`org.quickcorp.i18n_messages.${i18n_packagename}`);
+        void (0, import_qcobjects.Import)(`org.quickcorp.i18n_messages.${i18n_packagename}`);
       });
     }
   };
