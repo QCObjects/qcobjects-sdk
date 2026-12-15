@@ -2,6 +2,14 @@
 
 This is an automatic Changelog history of versions generated using the command: **qcobjects v-changelog > CHANGELOG.md**
 
+## v2.7.5
+
+	- build: delegate the canonical SDK pipeline to qcobjects build:sdk from
+	  qcobjects-cli 2.8.0, including tests, all bundles, and idempotent
+	  declaration post-processing
+	- lint: mark the intentional dynamic i18n import as void and remove a
+	  redundant SessionUserToken type assertion
+
 ## v2.7.1
 
 	- fix: remove three throw-stubs shadowing base-class implementations (addComponentHelper/onpress/thread)
