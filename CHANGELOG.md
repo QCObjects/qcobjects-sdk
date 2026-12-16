@@ -2,6 +2,12 @@
 
 This is an automatic Changelog history of versions generated using the command: **qcobjects v-changelog > CHANGELOG.md**
 
+## v2.7.6
+
+	- release: delegate GitHub Release metadata synchronization to
+	  qcobjects-cli >=2.9.1, including post-publish provenance validation
+	  and manual backfill without republication
+
 ## v2.7.5
 
 	- build: delegate the canonical SDK pipeline to qcobjects build:sdk from
