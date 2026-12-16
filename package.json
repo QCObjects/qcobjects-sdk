@@ -39,6 +39,7 @@
   "license": "MIT",
   "scripts": {
     "build": "qcobjects build:sdk",
+    "github:release": "qcobjects github:release",
     "build:ts": "npm test && node ./transpile.js tsconfig.json",
     "build:ts-types": "node ./transpile.js tsconfig.d.json",
     "build:browser": "npm run build:esbuild",
@@ -101,7 +102,7 @@
     "install": "^0.13.0",
     "jasmine": "^3.99.0",
     "qcobjects": ">=2.7.2 <3.0.0",
-    "qcobjects-cli": ">=2.8.0 <3.0.0",
+    "qcobjects-cli": ">=2.9.1 <3.0.0",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.7.3",
