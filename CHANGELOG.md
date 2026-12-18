@@ -2,6 +2,11 @@
 
 This is an automatic Changelog history of versions generated using the command: **qcobjects v-changelog > CHANGELOG.md**
 
+## v2.7.8
+
+	- docs: point both FOSSA badges at the maintained QCObjects/qcobjects-sdk
+	  project and filter their status and report links by license issues
+
 ## v2.7.7
 
 	- release: require qcobjects-cli >=2.9.2 so release metadata waits for
